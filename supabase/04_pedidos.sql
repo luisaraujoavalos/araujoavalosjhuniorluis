@@ -1,27 +1,3 @@
--- =====================================================================
---  NOVAK · ETAPA 3 · 04_pedidos.sql
---  Crear pedidos y descontar stock EN UNA SOLA TRANSACCIÓN.
---
---  CÓMO USARLO: SQL Editor → New query → pega todo → Run.
---  Se puede ejecutar más de una vez.
---
---  IDEA CLAVE: ¿qué es una transacción?
---  Es un grupo de cambios que se guardan TODOS o NINGUNO. Una función de
---  Postgres se ejecuta completa dentro de una transacción: si en la 3.ª
---  prenda falta stock, se lanza un error ("raise exception") y Postgres
---  deshace también lo que ya había descontado de la 1.ª y la 2.ª.
---  Nunca queda un pedido a medias ni stock descontado sin pedido.
---
---  ¿Y si dos personas compran la última unidad al mismo tiempo?
---  "for update" bloquea la fila de esa variante: el segundo comprador
---  espera a que termine el primero, y entonces ve stock 0 y recibe el error.
---
---  ¿Por qué el precio se calcula aquí y no en el navegador?
---  Porque el navegador se puede manipular desde la consola. El navegador
---  solo envía QUÉ quiere (prenda, talla, color, cantidad); el PRECIO, las
---  ofertas, el cupón y el envío los decide la base.
--- =====================================================================
-
 
 -- ---------------------------------------------------------------------
 -- 1. ¿La oferta de una prenda está vigente ahora mismo?
@@ -261,6 +237,3 @@ $$;
 revoke execute on function public.seguir_pedido(text, text) from public;
 grant  execute on function public.seguir_pedido(text, text) to anon, authenticated;
 
--- Comprobación rápida (debe decir "true" en las dos columnas):
--- select has_function_privilege('authenticated', 'public.crear_pedido(jsonb,jsonb,text,text,text,text,text,text)', 'execute') as puede_comprar,
---        has_function_privilege('anon', 'public.seguir_pedido(text,text)', 'execute') as puede_seguir;

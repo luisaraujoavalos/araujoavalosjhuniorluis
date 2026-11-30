@@ -1,18 +1,3 @@
--- =====================================================================
---  NOVAK · ETAPA 4 · 05_admin.sql
---  Panel admin, estadísticas, reclamaciones, mensajes, newsletter y fotos.
---
---  CÓMO USARLO: SQL Editor → New query → pega todo → Run.
---  Se puede ejecutar más de una vez.
---
---  Qué agrega:
---   1. Guardar una prenda con todas sus variantes en una sola transacción
---   2. Devolver el stock automáticamente al CANCELAR un pedido
---   3. Estadísticas: vistas/carrito (solo admin) y "más vendidos" (público)
---   4. Libro de Reclamaciones con número oficial y plazo de 15 días hábiles
---   5. Mensajes de contacto y suscriptores del newsletter
---   6. Almacenamiento de fotos (Supabase Storage)
--- =====================================================================
 
 
 -- ---------------------------------------------------------------------

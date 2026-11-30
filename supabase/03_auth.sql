@@ -1,17 +1,3 @@
--- =====================================================================
---  NOVAK · ETAPA 2 · 03_auth.sql
---  Une Supabase Auth (cuentas y contraseñas) con tu tabla public.clientes.
---
---  CÓMO USARLO: SQL Editor → New query → pega todo → Run.
---  Se puede ejecutar más de una vez.
---
---  IDEA CLAVE
---  Supabase guarda las cuentas en una tabla interna "auth.users" (correo +
---  contraseña cifrada). Tú no la tocas. Cuando alguien se registra, el
---  trigger de abajo crea automáticamente su fila en public.clientes con
---  los datos del formulario (nombre, talla, distrito...).
--- =====================================================================
-
 
 -- ---------------------------------------------------------------------
 -- 1. Crear el perfil del cliente al registrarse
@@ -119,17 +105,3 @@ select u.id, lower(u.email), coalesce(nullif(u.raw_user_meta_data ->> 'nombre', 
 from auth.users u
 where u.email is not null
 on conflict do nothing;
-
-
--- =====================================================================
--- 5. CREAR TU ADMINISTRADOR  (hazlo DESPUÉS de registrar la cuenta)
---    a) Regístrate en tu tienda (registro.html) con el correo del admin,
---       o créalo en Supabase → Authentication → Users → Add user
---       (marca "Auto Confirm User").
---    b) Quita los dos guiones "--" de la línea de abajo, pon tu correo y
---       ejecuta SOLO esa línea (selecciónala y pulsa Run).
--- =====================================================================
--- update public.clientes set rol = 'admin' where correo = 'admin@novak.pe';
-
--- Para comprobar quién es admin:
--- select correo, nombre, rol, creado_en from public.clientes order by creado_en;

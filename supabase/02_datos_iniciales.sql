@@ -1,10 +1,5 @@
 -- =====================================================================
 --  NOVAK · ETAPA 1 · 02_datos_iniciales.sql  (generado desde js/datos.js)
---  12 categorías · 1 campaña · 4 cupones · 84 productos
---  Ejecútalo DESPUÉS de 01_tablas.sql.
---  Es seguro ejecutarlo dos veces: 'on conflict do nothing' salta lo que ya existe
---  (y así no pisa los cambios que el admin haya hecho después).
--- =====================================================================
 begin;
 
 -- Categorías

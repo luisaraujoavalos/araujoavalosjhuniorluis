@@ -1,24 +1,3 @@
--- =====================================================================
---  NOVAK · ETAPA 1 · 01_tablas.sql
---  Crea todas las tablas, las reglas de seguridad (RLS) y los permisos.
---
---  CÓMO USARLO
---  Supabase → SQL Editor → New query → pega TODO este archivo → Run.
---  Se puede ejecutar más de una vez sin romper nada ("if not exists").
---
---  IDEA CLAVE (RLS = Row Level Security = seguridad por fila)
---  Tu llave "publishable" va dentro del JavaScript, o sea que CUALQUIERA
---  puede verla. Eso está bien SOLO si cada tabla tiene RLS activado:
---  con RLS, Postgres revisa cada fila y solo deja leer/escribir lo que
---  dicen las "policies" (políticas) de abajo. Tabla sin políticas = nadie
---  puede tocarla desde el navegador.
---
---  Roles que verás:
---    anon          → visitante sin iniciar sesión
---    authenticated → cliente con sesión iniciada
---    auth.uid()    → el id del usuario que hace la consulta
---    es_admin()    → función nuestra: ¿ese usuario tiene rol 'admin'?
--- =====================================================================
 
 
 -- ---------------------------------------------------------------------
